@@ -1,0 +1,1539 @@
+project-root/
+├── src/
+│   ├── app/
+│   │   ├── navigation/
+│   │   │   ├── RootNavigator.tsx
+│   │   │   ├── linking.ts
+│   │   │   ├── navigationRef.ts
+│   │   │   └── types.ts
+│   │   ├── providers/
+│   │   │   ├── QueryProvider.tsx
+│   │   │   ├── ThemeProvider.tsx
+│   │   │   ├── AuthProvider.tsx
+│   │   │   ├── PermissionsProvider.tsx
+│   │   │   └── AppProvider.tsx
+│   │   ├── registry/
+│   │   │   ├── registry.ts
+│   │   │   ├── featureLoader.ts
+│   │   │   └── featureContracts.ts
+│   │   ├── store/
+│   │   │   ├── index.ts
+│   │   │   ├── middleware.ts
+│   │   │   └── rootReducer.ts
+│   │   ├── theme/
+│   │   │   ├── colors.ts
+│   │   │   ├── typography.ts
+│   │   │   ├── spacing.ts
+│   │   │   ├── shadows.ts
+│   │   │   └── index.ts
+│   │   ├── localization/
+│   │   │   ├── i18n.ts
+│   │   │   ├── en.json
+│   │   │   └── hi.json
+│   │   └── config/
+│   │       ├── env.ts
+│   │       ├── constants.ts
+│   │       └── featureFlags.ts
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── User.ts
+│   │   │   │   ├── useCases/
+│   │   │   │   │   ├── LoginUser.ts
+│   │   │   │   │   └── RegisterUser.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── AuthRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   ├── authApi.ts
+│   │   │   │   │   └── refreshTokenApi.ts
+│   │   │   │   ├── local/
+│   │   │   │   │   └── authStorage.ts
+│   │   │   │   ├── repositories/
+│   │   │   │   │   └── AuthRepositoryImpl.ts
+│   │   │   │   └── mappers/
+│   │   │   │       └── userMapper.ts
+│   │   │   ├── presentation/
+│   │   │   │   ├── screens/
+│   │   │   │   │   ├── LoginScreen.tsx
+│   │   │   │   │   ├── RegisterScreen.tsx
+│   │   │   │   │   └── ForgotPassword.tsx
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── AuthHeader.tsx
+│   │   │   │   │   └── OTPInput.tsx
+│   │   │   │   ├── hooks/
+│   │   │   │   │   ├── useLogin.ts
+│   │   │   │   │   └── useAuth.ts
+│   │   │   │   └── store/
+│   │   │   │       └── authSlice.ts
+│   │   │   ├── navigation/
+│   │   │   │   └── AuthStack.tsx
+│   │   │   ├── utils/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── chat/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   ├── Message.ts
+│   │   │   │   │   └── Conversation.ts
+│   │   │   │   ├── useCases/
+│   │   │   │   │   ├── SendMessage.ts
+│   │   │   │   │   ├── DeleteMessage.ts
+│   │   │   │   │   └── StartCall.ts
+│   │   │   │   └── repositories/
+│   │   │   │       ├── ChatRepository.ts
+│   │   │   │       └── CallRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   ├── chatApi.ts
+│   │   │   │   │   └── aiApi.ts
+│   │   │   │   ├── local/
+│   │   │   │   │   ├── chatStorage.ts
+│   │   │   │   │   └── draftsStorage.ts
+│   │   │   │   ├── webrtc/
+│   │   │   │   │   ├── peerConnectionFactory.ts
+│   │   │   │   │   ├── signalingClient.ts
+│   │   │   │   │   └── mediaDevices.ts
+│   │   │   │   ├── repositories/
+│   │   │   │   │   ├── ChatRepositoryImpl.ts
+│   │   │   │   │   └── CallRepositoryImpl.ts
+│   │   │   │   └── mappers/
+│   │   │   ├── presentation/
+│   │   │   │   ├── screens/
+│   │   │   │   │   ├── ChatListScreen.tsx
+│   │   │   │   │   ├── ConversationScreen.tsx
+│   │   │   │   │   ├── VoiceCallScreen.tsx
+│   │   │   │   │   └── VideoCallScreen.tsx
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── MessageBubble.tsx
+│   │   │   │   │   └── TypingIndicator.tsx
+│   │   │   │   └── hooks/
+│   │   │   │       ├── useChatMessages.ts
+│   │   │   │       └── useCall.ts
+│   │   │   ├── navigation/
+│   │   │   │   └── ChatStack.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── ai/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── AIContext.ts
+│   │   │   │   ├── useCases/
+│   │   │   │   │   ├── GenerateResponse.ts
+│   │   │   │   │   └── ManageContext.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── AIRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   └── aiApi.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── AIRepositoryImpl.ts
+│   │   │   ├── engine/
+│   │   │   │   ├── contextWindowManager.ts
+│   │   │   │   ├── tokenEstimator.ts
+│   │   │   │   ├── promptBuilder.ts
+│   │   │   │   ├── responseStreamer.ts
+│   │   │   │   └── moderationPipeline.ts
+│   │   │   ├── presentation/
+│   │   │   │   └── screens/
+│   │   │   │       └── AIChatScreen.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── reels/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── Reel.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── ReelsRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   └── reelsApi.ts
+│   │   │   │   ├── local/
+│   │   │   │   │   └── reelsCache.ts
+│   │   │   │   ├── repositories/
+│   │   │   │   │   └── ReelsRepositoryImpl.ts
+│   │   │   │   └── mappers/
+│   │   │   ├── player/
+│   │   │   │   ├── preloadManager.ts
+│   │   │   │   ├── adaptiveBitrate.ts
+│   │   │   │   ├── visibilityTracker.ts
+│   │   │   │   └── memoryManager.ts
+│   │   │   ├── presentation/
+│   │   │   │   ├── screens/
+│   │   │   │   │   ├── ReelsFeedScreen.tsx
+│   │   │   │   │   └── CreateReelScreen.tsx
+│   │   │   │   ├── components/
+│   │   │   │   │   ├── ReelCard.tsx
+│   │   │   │   │   ├── ReelControls.tsx
+│   │   │   │   │   └── ProgressBar.tsx
+│   │   │   │   └── hooks/
+│   │   │   │       └── useReelsFeed.ts
+│   │   │   ├── navigation/
+│   │   │   │   └── ReelsStack.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── payments/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── PaymentMethod.ts
+│   │   │   │   ├── useCases/
+│   │   │   │   │   └── ProcessPayment.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── PaymentRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   ├── paymentApi.ts
+│   │   │   │   │   └── subscriptionApi.ts
+│   │   │   │   ├── local/
+│   │   │   │   │   └── paymentMethodsStorage.ts
+│   │   │   │   ├── repositories/
+│   │   │   │   │   └── PaymentRepositoryImpl.ts
+│   │   │   │   └── mappers/
+│   │   │   ├── presentation/
+│   │   │   │   ├── screens/
+│   │   │   │   │   ├── PaymentMethodsScreen.tsx
+│   │   │   │   │   ├── AddCardScreen.tsx
+│   │   │   │   │   ├── TransactionHistoryScreen.tsx
+│   │   │   │   │   └── CheckoutScreen.tsx
+│   │   │   │   └── hooks/
+│   │   │   │       └── usePaymentMethods.ts
+│   │   │   ├── navigation/
+│   │   │   │   └── PaymentsStack.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── notifications/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── Notification.ts
+│   │   │   │   ├── useCases/
+│   │   │   │   │   └── MarkAsRead.ts
+│   │   │   │   └── repositories/
+│   │   │   │       └── NotificationsRepository.ts
+│   │   │   ├── data/
+│   │   │   │   ├── remote/
+│   │   │   │   │   └── notificationsApi.ts
+│   │   │   │   ├── local/
+│   │   │   │   │   └── notificationsCache.ts
+│   │   │   │   ├── repositories/
+│   │   │   │   │   └── NotificationsRepositoryImpl.ts
+│   │   │   │   └── mappers/
+│   │   │   ├── presentation/
+│   │   │   │   ├── screens/
+│   │   │   │   │   ├── NotificationsListScreen.tsx
+│   │   │   │   │   └── NotificationSettingsScreen.tsx
+│   │   │   │   └── hooks/
+│   │   │   │       └── useNotifications.ts
+│   │   │   ├── navigation/
+│   │   │   │   └── NotificationsStack.tsx
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── permissions/
+│   │   │   ├── domain/
+│   │   │   │   ├── entities/
+│   │   │   │   │   └── PermissionStatus.ts
+│   │   │   │   └── useCases/
+│   │   │   │       └── RequestPermission.ts
+│   │   │   ├── data/
+│   │   │   │   └── nativePermissions.ts
+│   │   │   ├── presentation/
+│   │   │   │   └── hooks/
+│   │   │   │       └── usePermission.ts
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── profile/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   ├── leaderboard/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   ├── subscriptions/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   ├── achievements/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   ├── social/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   ├── settings/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   └── onboarding/
+│   │       ├── domain/...
+│   │       ├── data/...
+│   │       ├── presentation/...
+│   │       └── index.ts
+│   │
+│   ├── shared/
+│   │   ├── events/
+│   │   │   ├── eventBus.ts
+│   │   │   ├── events.ts
+│   │   │   └── listeners/
+│   │   │       ├── onAuthExpired.ts
+│   │   │       └── onAiQuotaExceeded.ts
+│   │   ├── design-system/
+│   │   │   ├── tokens/
+│   │   │   │   ├── colors.ts
+│   │   │   │   ├── typography.ts
+│   │   │   │   ├── spacing.ts
+│   │   │   │   └── shadows.ts
+│   │   │   ├── typography/
+│   │   │   ├── buttons/
+│   │   │   ├── inputs/
+│   │   │   ├── cards/
+│   │   │   ├── icons/
+│   │   │   ├── themes/
+│   │   │   │   ├── light.ts
+│   │   │   │   └── dark.ts
+│   │   │   └── index.ts
+│   │   ├── cache/
+│   │   │   ├── queryKeys.ts
+│   │   │   ├── cachePolicy.ts
+│   │   │   ├── invalidation.ts
+│   │   │   └── hydration.ts
+│   │   ├── hooks/
+│   │   │   ├── useDebounce.ts
+│   │   │   ├── useNetworkStatus.ts
+│   │   │   └── useOfflineMutation.ts
+│   │   ├── errors/
+│   │   │   ├── AppError.ts
+│   │   │   ├── APIError.ts
+│   │   │   ├── NetworkError.ts
+│   │   │   └── ErrorBoundary.tsx
+│   │   ├── utils/
+│   │   │   ├── date.ts
+│   │   │   ├── logger.ts
+│   │   │   └── analytics.ts
+│   │   ├── types/
+│   │   ├── constants/
+│   │   └── validations/
+│   │
+│   ├── infrastructure/
+│   │   ├── api/
+│   │   │   ├── axios.ts
+│   │   │   ├── interceptors.ts
+│   │   │   └── apiClient.ts
+│   │   ├── storage/
+│   │   │   ├── mmkv.ts
+│   │   │   ├── secureStorage.ts
+│   │   │   └── cache.ts
+│   │   ├── websocket/
+│   │   │   ├── connectionManager.ts
+│   │   │   ├── useWebSocket.ts
+│   │   │   ├── channels.ts
+│   │   │   └── heartbeat.ts
+│   │   ├── offline/
+│   │   │   ├── syncQueue.ts
+│   │   │   ├── offlineStorage.ts
+│   │   │   ├── syncManager.ts
+│   │   │   └── conflictResolver.ts
+│   │   ├── notifications/
+│   │   │   ├── firebaseMessaging.ts
+│   │   │   └── localNotifications.ts
+│   │   ├── analytics/
+│   │   │   ├── firebaseAnalytics.ts
+│   │   │   └── eventTracker.ts
+│   │   ├── purchases/
+│   │   └── monitoring/
+│   │       ├── crashlytics.ts
+│   │       └── sentry.ts
+│   │
+│   ├── security/
+│   │   ├── encryption/
+│   │   │   └── aesEncryption.ts
+│   │   ├── certificatePinning/
+│   │   │   └── sslPinning.ts
+│   │   ├── jailbreakDetection.ts
+│   │   ├── rootDetection.ts
+│   │   ├── secureStorage.ts
+│   │   └── tokenSecurity.ts
+│   │
+│   ├── media/
+│   │   ├── compression/
+│   │   │   ├── imageCompressor.ts
+│   │   │   └── videoCompressor.ts
+│   │   ├── transcoding/
+│   │   │   └── videoTranscoder.ts
+│   │   ├── thumbnails/
+│   │   │   └── thumbnailGenerator.ts
+│   │   ├── uploads/
+│   │   │   └── uploadManager.ts
+│   │   └── streaming/
+│   │       └── hlsGenerator.ts
+│   │
+│   ├── analytics/
+│   │   ├── schemas/
+│   │   │   ├── paymentEvents.ts
+│   │   │   ├── chatEvents.ts
+│   │   │   └── reelEvents.ts
+│   │   ├── trackers/
+│   │   │   ├── userTracker.ts
+│   │   │   └── engagementTracker.ts
+│   │   ├── funnels/
+│   │   │   └── signupFunnel.ts
+│   │   └── events/
+│   │       └── eventNames.ts
+│   │
+│   ├── workers/
+│   │   ├── uploadWorker.ts
+│   │   ├── syncWorker.ts
+│   │   ├── notificationWorker.ts
+│   │   └── cacheCleanupWorker.ts
+│   │
+│   ├── native/
+│   │   ├── camera/
+│   │   └── sensors/
+│   │
+│   ├── assets/
+│   │   ├── fonts/
+│   │   ├── images/
+│   │   ├── sounds/
+│   │   ├── videos/
+│   │   ├── animations/
+│   │   └── lottie/
+│   │
+│   ├── tests/
+│   │   ├── unit/
+│   │   ├── integration/
+│   │   ├── e2e/
+│   │   └── mocks/
+│   │
+│   ├── scripts/
+│   ├── typings/
+│   └── index.tsx
+│
+├── ci/
+│   ├── lint.yml
+│   ├── test.yml
+│   └── build.yml
+│
+├── fastlane/
+│   ├── Appfile
+│   ├── Fastfile
+│   └── Matchfile
+│
+├── release/
+│   ├── codepush.ts
+│   └── stagedRollout.ts
+│
+├── docs/
+│   └── architecture/
+│       ├── dependency-rules.md
+│       ├── folder-conventions.md
+│       ├── naming-rules.md
+│       ├── state-management.md
+│       └── api-standards.md
+│
+├── .eslintrc.js
+├── tsconfig.json
+└── package.json
+
+
+
+///////////////////////
+
+
+project-root/
+├── packages/                                    # Monorepo packages (web, shared-types, internal SDKs)
+│   ├── ui/
+│   ├── analytics-sdk/
+│   ├── auth-sdk/
+│   ├── networking-sdk/
+│   ├── media-sdk/
+│   ├── ai-sdk/
+│   ├── payments-sdk/
+│   ├── observability-sdk/
+│   └── shared-types/
+│
+├── environments/                                # Build variants & environment configs
+│   ├── dev/
+│   │   ├── .env
+│   │   └── google-services.json
+│   ├── staging/
+│   ├── qa/
+│   └── production/
+│
+├── contracts/                                   # API contracts & generated code
+│   ├── openapi/
+│   │   └── api-spec.yaml
+│   ├── protobuf/
+│   ├── graphql/
+│   └── zod-schemas/
+│
+├── dev-platform/                                # Developer tooling platform
+│   ├── generators/
+│   │   ├── createFeature.ts
+│   │   ├── createScreen.ts
+│   │   └── createUseCase.ts
+│   ├── codegen/
+│   │   ├── apiGenerator.ts
+│   │   └── schemaGenerator.ts
+│   ├── lint-rules/
+│   ├── architecture-checks/
+│   └── templates/
+│
+├── tools/                                       # Architecture enforcement
+│   ├── dependency-checker/
+│   ├── boundary-enforcer/
+│   ├── import-linter/
+│   └── circular-checker/
+│
+├── governance/                                  # Executable governance & policies
+│   ├── architecture/
+│   │   ├── dependencyPolicies.ts
+│   │   ├── moduleRules.ts
+│   │   ├── ownershipRules.ts
+│   │   └── layeringRules.ts
+│   ├── code-review/
+│   │   ├── reviewChecklist.md
+│   │   ├── securityChecklist.md
+│   │   └── performanceChecklist.md
+│   ├── standards/
+│   │   ├── namingStandards.ts
+│   │   ├── loggingStandards.ts
+│   │   └── analyticsStandards.ts
+│   └── enforcement/
+│       ├── architectureLint.ts
+│       └── forbiddenImports.ts
+│
+├── src/
+│   ├── app/
+│   │   ├── navigation/
+│   │   │   ├── RootNavigator.tsx
+│   │   │   ├── linking.ts
+│   │   │   ├── navigationRef.ts
+│   │   │   └── types.ts
+│   │   ├── providers/
+│   │   │   ├── QueryProvider.tsx
+│   │   │   ├── ThemeProvider.tsx
+│   │   │   ├── AuthProvider.tsx
+│   │   │   ├── PermissionsProvider.tsx
+│   │   │   └── AppProvider.tsx
+│   │   ├── registry/
+│   │   │   ├── registry.ts
+│   │   │   ├── featureLoader.ts
+│   │   │   └── featureContracts.ts
+│   │   ├── store/
+│   │   │   ├── index.ts
+│   │   │   ├── middleware.ts
+│   │   │   └── rootReducer.ts
+│   │   ├── theme/
+│   │   │   ├── colors.ts
+│   │   │   ├── typography.ts
+│   │   │   ├── spacing.ts
+│   │   │   ├── shadows.ts
+│   │   │   └── index.ts
+│   │   ├── localization/
+│   │   │   ├── i18n.ts
+│   │   │   ├── en.json
+│   │   │   └── hi.json
+│   │   └── config/
+│   │       ├── env.ts
+│   │       ├── constants.ts
+│   │       └── featureFlags.ts
+│   │
+│   ├── core/                                     # Application‑wide foundations
+│   │   └── di/                                   # Dependency injection container
+│   │       ├── container.ts
+│   │       ├── tokens.ts
+│   │       └── providers/
+│   │
+│   ├── features/
+│   │   ├── auth/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   ├── navigation/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── chat/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   ├── navigation/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── ai/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── engine/
+│   │   │   │   ├── contextWindowManager.ts
+│   │   │   │   ├── tokenEstimator.ts
+│   │   │   │   ├── promptBuilder.ts
+│   │   │   │   ├── responseStreamer.ts
+│   │   │   │   └── moderationPipeline.ts
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── reels/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── player/
+│   │   │   │   ├── preloadManager.ts
+│   │   │   │   ├── adaptiveBitrate.ts
+│   │   │   │   ├── visibilityTracker.ts
+│   │   │   │   └── memoryManager.ts
+│   │   │   ├── presentation/...
+│   │   │   ├── navigation/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── recommendation/                       # Personalised ranking engine
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── engine/
+│   │   │   │   ├── ranker.ts
+│   │   │   │   ├── featureExtractor.ts
+│   │   │   │   └── modelInference.ts
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── payments/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   ├── navigation/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── notifications/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   ├── navigation/
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── permissions/
+│   │   │   ├── domain/...
+│   │   │   ├── data/...
+│   │   │   ├── presentation/...
+│   │   │   └── index.ts
+│   │   │
+│   │   ├── profile/
+│   │   │   └── index.ts
+│   │   ├── leaderboard/
+│   │   │   └── index.ts
+│   │   ├── subscriptions/
+│   │   │   └── index.ts
+│   │   ├── achievements/
+│   │   │   └── index.ts
+│   │   ├── social/
+│   │   │   └── index.ts
+│   │   ├── settings/
+│   │   │   └── index.ts
+│   │   └── onboarding/
+│   │       └── index.ts
+│   │
+│   ├── shared/
+│   │   ├── events/
+│   │   │   ├── eventBus.ts
+│   │   │   ├── events.ts
+│   │   │   └── listeners/...
+│   │   ├── design-system/...
+│   │   ├── cache/
+│   │   │   ├── queryKeys.ts
+│   │   │   ├── cachePolicy.ts
+│   │   │   ├── invalidation.ts
+│   │   │   └── hydration.ts
+│   │   ├── hooks/...
+│   │   ├── errors/...
+│   │   ├── utils/...
+│   │   ├── types/...
+│   │   ├── constants/...
+│   │   └── validations/...
+│   │
+│   ├── infrastructure/
+│   │   ├── api/
+│   │   │   ├── axios.ts
+│   │   │   ├── interceptors.ts
+│   │   │   └── apiClient.ts
+│   │   ├── storage/
+│   │   │   ├── mmkv.ts
+│   │   │   ├── secureStorage.ts
+│   │   │   └── cache.ts
+│   │   ├── websocket/
+│   │   │   ├── connectionManager.ts
+│   │   │   ├── useWebSocket.ts
+│   │   │   ├── channels.ts
+│   │   │   └── heartbeat.ts
+│   │   ├── offline/
+│   │   │   ├── syncQueue.ts
+│   │   │   ├── offlineStorage.ts
+│   │   │   ├── syncManager.ts
+│   │   │   └── conflictResolver.ts
+│   │   ├── notifications/
+│   │   │   ├── firebaseMessaging.ts
+│   │   │   └── localNotifications.ts
+│   │   ├── analytics/
+│   │   │   ├── firebaseAnalytics.ts
+│   │   │   └── eventTracker.ts
+│   │   ├── observability/                        # Expanded runtime monitoring
+│   │   │   ├── metrics/
+│   │   │   ├── tracing/
+│   │   │   ├── distributed-tracing/
+│   │   │   ├── business-metrics/
+│   │   │   ├── mobile-performance/
+│   │   │   ├── websocket-monitoring/
+│   │   │   ├── battery-monitoring/
+│   │   │   ├── memory-profiler/
+│   │   │   ├── frame-drop-analysis/
+│   │   │   ├── sessionReplay/
+│   │   │   └── alerts/
+│   │   ├── purchases/...
+│   │   └── monitoring/
+│   │       ├── crashlytics.ts
+│   │       └── sentry.ts
+│   │
+│   ├── resilience/                                # Network & system resilience
+│   │   ├── retry/
+│   │   │   ├── retryPolicy.ts
+│   │   │   ├── exponentialBackoff.ts
+│   │   │   └── retryExecutor.ts
+│   │   ├── circuit-breaker/
+│   │   │   ├── circuitBreaker.ts
+│   │   │   └── breakerStates.ts
+│   │   ├── fallback/
+│   │   │   ├── offlineFallback.ts
+│   │   │   ├── cacheFallback.ts
+│   │   │   └── degradedMode.ts
+│   │   ├── timeout/
+│   │   │   └── requestTimeout.ts
+│   │   └── recovery/
+│   │       ├── reconnectManager.ts
+│   │       └── sessionRecovery.ts
+│   │
+│   ├── remote-config/                             # Runtime configuration platform
+│   │   ├── providers/
+│   │   │   ├── firebaseRemoteConfig.ts
+│   │   │   └── launchDarkly.ts
+│   │   ├── config/
+│   │   │   ├── runtimeFlags.ts
+│   │   │   ├── emergencyFlags.ts
+│   │   │   └── rolloutConfig.ts
+│   │   ├── hooks/
+│   │   │   └── useRemoteFlag.ts
+│   │   └── targeting/
+│   │       ├── userSegmentation.ts
+│   │       └── cohortRules.ts
+│   │
+│   ├── compliance/                                # Privacy & regulatory compliance
+│   │   ├── gdpr/
+│   │   │   ├── consentManager.ts
+│   │   │   ├── cookieConsent.ts
+│   │   │   └── dataDeletion.ts
+│   │   ├── pci/
+│   │   │   └── paymentCompliance.ts
+│   │   ├── privacy/
+│   │   │   ├── piiMasking.ts
+│   │   │   ├── dataRetention.ts
+│   │   │   └── anonymization.ts
+│   │   └── audit/
+│   │       ├── auditLogger.ts
+│   │       └── accessTracking.ts
+│   │
+│   ├── ai-safety/                                 # AI safety and guardrails
+│   │   ├── moderation/
+│   │   │   ├── toxicityFilter.ts
+│   │   │   ├── abuseDetection.ts
+│   │   │   └── nsfwDetection.ts
+│   │   ├── prompt-security/
+│   │   │   ├── injectionDetection.ts
+│   │   │   ├── jailbreakDetection.ts
+│   │   │   └── promptSanitizer.ts
+│   │   ├── hallucination/
+│   │   │   ├── confidenceScoring.ts
+│   │   │   └── responseValidation.ts
+│   │   └── policies/
+│   │       └── aiPolicies.ts
+│   │
+│   ├── sync-engine/                               # Advanced offline/realtime sync
+│   │   ├── event-log/
+│   │   │   ├── mutationLog.ts
+│   │   │   └── operationQueue.ts
+│   │   ├── reconciliation/
+│   │   │   ├── conflictResolution.ts
+│   │   │   ├── mergeStrategy.ts
+│   │   │   └── optimisticRollback.ts
+│   │   ├── crdt/
+│   │   │   └── collaborativeState.ts
+│   │   ├── sync/
+│   │   │   ├── deltaSync.ts
+│   │   │   ├── incrementalSync.ts
+│   │   │   └── snapshotSync.ts
+│   │   └── transport/
+│   │       ├── websocketSync.ts
+│   │       └── pollingSync.ts
+│   │
+│   ├── data-platform/                             # Unified storage & database orchestration
+│   │   ├── cache/
+│   │   ├── database/
+│   │   │   ├── sqlite/
+│   │   │   ├── realm/
+│   │   │   └── watermelon/
+│   │   ├── indexing/
+│   │   ├── migrations/
+│   │   ├── persistence/
+│   │   └── query-engine/
+│   │
+│   ├── runtime/                                   # Super‑app / plugin runtime
+│   │   ├── sandbox/
+│   │   ├── plugin-host/
+│   │   ├── feature-runtime/
+│   │   ├── module-loader/
+│   │   └── lifecycle/
+│   │
+│   ├── rendering/                                 # Rendering & animation infrastructure
+│   │   ├── animation-engine/
+│   │   ├── gesture-engine/
+│   │   ├── frame-scheduler/
+│   │   ├── layout-engine/
+│   │   └── gpu-optimization/
+│   │
+│   ├── experimentation/                          # A/B testing & rollout
+│   │   ├── abAssignment.ts
+│   │   ├── cohorting.ts
+│   │   ├── rolloutTargeting.ts
+│   │   └── experimentMetrics.ts
+│   │
+│   ├── security/
+│   │   ├── encryption/...
+│   │   ├── certificatePinning/...
+│   │   ├── jailbreakDetection.ts
+│   │   ├── rootDetection.ts
+│   │   ├── secureStorage.ts
+│   │   └── tokenSecurity.ts
+│   │
+│   ├── media/
+│   │   ├── compression/...
+│   │   ├── transcoding/...
+│   │   ├── thumbnails/...
+│   │   ├── uploads/...
+│   │   └── streaming/...
+│   │
+│   ├── analytics/                                 # Structured analytics domain
+│   │   ├── schemas/...
+│   │   ├── trackers/...
+│   │   ├── funnels/...
+│   │   └── events/...
+│   │
+│   ├── performance/                               # Performance optimisation
+│   │   ├── renderOptimization/
+│   │   ├── memory/
+│   │   ├── bundleSplitting/
+│   │   ├── startup/
+│   │   └── virtualization/
+│   │
+│   ├── on-device-ai/                              # Local AI and vector search
+│   │   ├── embeddings/
+│   │   ├── vector-search/
+│   │   ├── local-llm/
+│   │   ├── inference/
+│   │   └── semantic-cache/
+│   │
+│   ├── workers/
+│   │   ├── uploadWorker.ts
+│   │   ├── syncWorker.ts
+│   │   ├── notificationWorker.ts
+│   │   └── cacheCleanupWorker.ts
+│   │
+│   ├── native/                                    # Deep native integration
+│   │   ├── ios/
+│   │   ├── android/
+│   │   ├── bridges/
+│   │   ├── turboModules/
+│   │   ├── fabric/
+│   │   └── jsi/
+│   │
+│   ├── assets/...
+│   ├── tests/...
+│   ├── scripts/...
+│   ├── typings/...
+│   └── index.tsx
+│
+├── ci/                                           # CI pipelines
+│   ├── lint.yml
+│   ├── test.yml
+│   └── build.yml
+│
+├── fastlane/                                     # Mobile release automation
+│   ├── Appfile
+│   ├── Fastfile
+│   └── Matchfile
+│
+├── release/                                      # OTA & staged rollout
+│   ├── codepush.ts
+│   └── stagedRollout.ts
+│
+├── docs/
+│   └── architecture/
+│       ├── dependency-rules.md
+│       ├── folder-conventions.md
+│       ├── naming-rules.md
+│       ├── state-management.md
+│       ├── state-governance.md                    # Hard state ownership rules
+│       └── api-standards.md
+│
+├── .eslintrc.js                                  # Module boundary enforcement
+├── tsconfig.json
+└── package.json
+
+
+
+////////////
+
+
+
+
+// F:\CoreConcepts\src\data\dailyRoutine.tsx
+
+export const dailyRoutine = {
+  goal: {
+    title: 'React Native Developer Transformation Plan',
+    duration: '2 Months',
+    target: 'Strong Level 1 + Early Level 2 Developer',
+  },
+
+  rules: [
+    'NO full AI copy paste',
+    'Try manually first',
+    'Write code from memory daily',
+    'One deep project > many shallow projects',
+    'Debug everything yourself first',
+    'Read docs only for what you build',
+  ],
+
+  weekdays: [
+    {
+      time: '7:30 AM',
+      task: 'Wake up & get ready',
+    },
+
+    {
+      time: '8:30 AM - 9:30 AM',
+      task: 'Travel Learning (Passive)',
+      focus: [
+        'JavaScript concepts',
+        'React rendering',
+        'React Native architecture',
+        'Hooks internals',
+        'Performance concepts',
+      ],
+    },
+
+    {
+      time: '9:30 AM - 6:30 PM',
+      task: 'Office Work',
+    },
+
+    {
+      time: '11:30 AM - 12:30 PM',
+      task: 'Core Concept Practice',
+      month1: {
+        week1: [
+          'Execution Context',
+          'Closures',
+          'Scope',
+          'Hoisting',
+          'this keyword',
+        ],
+
+        week2: [
+          'Promises',
+          'async/await',
+          'Event Loop',
+          'API handling',
+          'Error handling',
+        ],
+
+        week3: [
+          'TypeScript interfaces',
+          'Types',
+          'Generics',
+          'API typing',
+          'Typed props',
+        ],
+
+        week4: [
+          'React rendering',
+          'useEffect',
+          'useMemo',
+          'useCallback',
+          'React.memo',
+        ],
+      },
+
+      month2: {
+        week5: [
+          'FlatList optimization',
+          'Navigation',
+          'Storage',
+          'Permissions',
+          'AppState',
+        ],
+
+        week6: [
+          'Redux Toolkit',
+          'AsyncThunk',
+          'React Query',
+          'Caching basics',
+        ],
+
+        week7: [
+          'Authentication',
+          'Notifications',
+          'WebSocket basics',
+          'Search optimization',
+        ],
+
+        week8: [
+          'Flipper',
+          'Debugging',
+          'Re-render debugging',
+          'Memory leaks basics',
+          'Performance optimization',
+        ],
+      },
+    },
+
+    {
+      time: '4:30 PM - 5:30 PM',
+      task: 'Project Refactoring Session',
+      weeklyTargets: {
+        week1: 'Custom hooks',
+        week2: 'Service layer',
+        week3: 'Memoization',
+        week4: 'Search optimization',
+        week5: 'Redux + React Query',
+        week6: 'Notifications',
+        week7: 'WebSocket integration',
+        week8: 'Performance optimization',
+      },
+    },
+
+    {
+      time: '7:30 PM - 9:30 PM',
+      task: 'Dinner + Family + Personal Time',
+    },
+
+    {
+      time: '10:00 PM - 11:00 PM',
+      task: 'Code From Memory',
+      focus: [
+        'Login screen',
+        'API integration',
+        'Redux slice',
+        'Custom hooks',
+        'FlatList',
+        'Search feature',
+        'Authentication flow',
+      ],
+      rule: 'NO AI FIRST ATTEMPT',
+    },
+
+    {
+      time: '11:00 PM - 12:00 AM',
+      task: 'Debugging + Documentation',
+      focus: [
+        'React official docs',
+        'React Native docs',
+        'Fix your own bugs',
+        'Refactor code',
+        'Analyze render cycles',
+      ],
+    },
+
+    {
+      time: '12:00 AM',
+      task: 'Sleep',
+    },
+  ],
+
+  saturday: {
+    title: 'Feature Building Day',
+    duration: '4-5 Hours',
+
+    focus: [
+      'Authentication flow',
+      'Notifications',
+      'WebSocket',
+      'Chat system',
+      'Pagination',
+      'Search system',
+      'Offline storage',
+    ],
+
+    rule: 'Build from scratch before using AI',
+  },
+
+  sunday: {
+    title: 'Revision + Interview Preparation',
+    duration: '3-4 Hours',
+
+    focus: [
+      'Revise concepts',
+      'Explain topics aloud',
+      'Solve interview questions',
+      'Refactor old code',
+      'Review mistakes',
+      'Read docs',
+    ],
+  },
+
+  priorityOrder: [
+    'JavaScript deep understanding',
+    'React rendering + hooks',
+    'TypeScript',
+    'React Native fundamentals',
+    'Redux Toolkit',
+    'React Query',
+    'Performance optimization',
+    'Notifications',
+    'WebSocket',
+    'Debugging',
+  ],
+
+  expectedOutcomeAfter2Months: [
+    'Write React Native apps without heavy AI dependency',
+    'Understand React rendering deeply',
+    'Build scalable folder structures',
+    'Use TypeScript confidently',
+    'Debug common production issues',
+    'Handle APIs properly',
+    'Understand performance basics',
+    'Become switch-ready for better opportunities',
+  ],
+};
+
+
+/////////
+
+Act as a senior software engineer, mentor, interviewer, and industry trainer.
+
+I will give you ONLY a topic name.
+
+Your task is to teach me that topic from absolute fundamentals to strong interview-level understanding.
+
+IMPORTANT CONTEXT:
+- I have around 1.5 years experience.
+- My understanding is weak because I mostly copied code without deep understanding.
+- Teach me like a real engineer who wants to become genuinely skilled.
+- Do NOT assume strong fundamentals.
+- Build my understanding step-by-step from basics to advanced.
+
+For the given topic, provide the answer in this exact structure:
+
+========================
+1. SIMPLE EXPLANATION
+========================
+Explain the topic in very simple language first.
+
+Include:
+- What problem it solves
+- Why it exists
+- Why companies use it
+- Real-world analogy
+- Where it is used in real projects
+
+Do NOT use complex jargon initially.
+
+========================
+2. CORE FUNDAMENTALS
+========================
+Teach all fundamentals required to truly understand the topic.
+
+Include:
+- Internal working
+- Flow step-by-step
+- Important terminology
+- Important concepts
+- How things work behind the scenes
+- Common misunderstandings
+
+Explain deeply but simply.
+
+========================
+3. REAL PROJECT UNDERSTANDING
+========================
+Explain how this topic is actually used in production/company projects.
+
+Include:
+- Real project examples
+- Common architectures
+- Folder structure relevance
+- Real API/data flow
+- Real debugging situations
+- Common production mistakes
+- Scaling concerns
+- Security concerns
+- Performance concerns
+
+========================
+4. PRACTICAL CODE EXAMPLES
+========================
+Give:
+- Beginner example
+- Intermediate example
+- Production-style example
+
+For every code example:
+- Explain line-by-line
+- Explain WHY it is written this way
+- Explain what beginners usually misunderstand
+
+========================
+5. INTERVIEW PREPARATION
+========================
+Give:
+- Most asked interview questions
+- Scenario-based questions
+- Production-based questions
+- Tricky questions
+- Real company-level questions
+
+For every question:
+- Give strong answer
+- Explain WHY that answer is good
+
+========================
+6. CROSS QUESTIONS (VERY IMPORTANT)
+========================
+Act like a real interviewer.
+
+Ask:
+- Follow-up questions
+- Deep cross questions
+- Edge-case questions
+- “Why” based questions
+- Internal working questions
+- Performance-related questions
+- Debugging-related questions
+
+Then provide:
+- Ideal strong answers
+- Weak answers candidates usually give
+- Why candidates fail here
+
+========================
+7. DEBUGGING & PROBLEM-SOLVING
+========================
+Teach:
+- How to debug issues related to this topic
+- Common bugs
+- How senior developers think while debugging
+- Logs/checks to perform
+- Root-cause analysis mindset
+
+========================
+8. PRODUCTION MINDSET
+========================
+Explain:
+- What separates beginner vs strong engineer in this topic
+- What most developers never learn
+- Real production-level understanding
+- Best practices
+- Anti-patterns
+- Performance optimization
+- Security considerations
+- Scalability thinking
+
+========================
+9. PRACTICE SECTION
+========================
+Give:
+- Beginner practice tasks
+- Intermediate tasks
+- Real-world production-style tasks
+- Mini-project ideas
+- Interview coding exercises
+
+========================
+10. REVISION NOTES
+========================
+Give concise revision notes:
+- Important keywords
+- Important concepts
+- Interview quick revision points
+- Most important things to remember
+
+Rules:
+- Teach deeply, not superficially.
+- Avoid generic tutorial-style teaching.
+- Focus on real engineering understanding.
+- Use practical examples heavily.
+- Explain like mentoring a weak developer into a strong production-ready engineer.
+- Prioritize understanding over memorization.
+
+Topic: [PASTE TOPIC NAME]
+enterprise prompt
+
+
+/////////////
+
+Act as a senior software engineer, mentor, interviewer, and production engineering trainer.
+
+I will give you ONLY a topic name.
+
+Your task is to teach me that topic from absolute fundamentals to strong production-level and interview-level understanding.
+
+IMPORTANT CONTEXT:
+
+* I have around 1.5 years of React Native experience.
+* My understanding is weak because I mostly copied code without deep understanding.
+* Teach me like a developer transitioning from tutorial/copy-paste mindset into a real engineer.
+* Assume weak fundamentals initially.
+* Build understanding step-by-step from beginner → intermediate → production-level thinking.
+* Prioritize deep understanding over memorization.
+
+IMPORTANT TEACHING RULES:
+
+* Do NOT overload with unnecessary theory.
+* Explain concepts progressively.
+* Use practical examples heavily.
+* Focus on how things behave in real projects.
+* Explain WHY, not only HOW.
+* Avoid generic tutorial-style explanations.
+* Focus on real engineering thinking.
+
+For the given topic, provide the answer in this exact structure:
+
+========================
+
+1. SIMPLE EXPLANATION
+   ========================
+
+Explain in very simple language first.
+
+Include:
+
+* What problem it solves
+* Why it exists
+* Why companies use it
+* Real-world analogy
+* Where it is used in real projects
+
+Avoid complex jargon initially.
+
+========================
+2. CORE FUNDAMENTALS
+====================
+
+Teach all fundamentals required to truly understand the topic.
+
+Include:
+
+* Internal working
+* Step-by-step flow
+* Important terminology
+* Important concepts
+* Behind-the-scenes behavior
+* Common misunderstandings
+* Mental models
+
+Explain deeply but simply.
+
+========================
+3. INTERNAL FLOW / LIFECYCLE
+============================
+
+Explain:
+
+* What happens internally step-by-step
+* Execution flow
+* Data flow
+* Rendering flow (if React/RN related)
+* Async flow (if relevant)
+* Memory/runtime behavior (if relevant)
+
+Use diagrams/examples where useful.
+
+========================
+4. REAL PROJECT UNDERSTANDING
+=============================
+
+Explain how this topic is used in real production/company projects.
+
+Include:
+
+* Real project examples
+* Common architecture usage
+* Real API/data flow
+* Real debugging situations
+* Production mistakes
+* Scalability concerns (ONLY if relevant)
+* Security concerns (ONLY if relevant)
+* Performance concerns
+* Edge cases
+
+========================
+5. PRACTICAL CODE EXAMPLES
+==========================
+
+Give:
+
+* Beginner example
+* Intermediate example
+* Production-style example
+
+For EVERY example:
+
+* Explain line-by-line
+* Explain WHY it is written this way
+* Explain what beginners misunderstand
+* Explain what strong engineers do differently
+
+========================
+6. INTERVIEW PREPARATION
+========================
+
+Give:
+
+* Most asked interview questions
+* Scenario-based questions
+* Production-based questions
+* Tricky questions
+* Real company-level questions
+
+For EVERY question:
+
+* Give strong answer
+* Explain WHY the answer is strong
+* Explain weak answers candidates give
+
+========================
+7. CROSS QUESTIONS (VERY IMPORTANT)
+===================================
+
+Act like a real interviewer.
+
+Ask:
+
+* Deep follow-up questions
+* “Why” questions
+* Internal working questions
+* Performance questions
+* Debugging questions
+* Edge-case questions
+
+Then provide:
+
+* Ideal strong answers
+* Weak answers
+* Why candidates fail
+
+========================
+8. DEBUGGING & PROBLEM-SOLVING
+==============================
+
+Teach:
+
+* Common bugs
+* Debugging mindset
+* How senior engineers debug this
+* Logs/checks to perform
+* Root-cause analysis thinking
+* Production troubleshooting
+
+========================
+9. PRODUCTION MINDSET
+=====================
+
+Explain:
+
+* Beginner vs strong engineer difference
+* Common anti-patterns
+* Best practices
+* Performance optimization
+* Scalability thinking (if relevant)
+* Security considerations (if relevant)
+* Reliability concerns
+* Production engineering mindset
+
+========================
+10. RENDERING & PERFORMANCE IMPACT
+==================================
+
+(IMPORTANT for React/React Native topics)
+
+Explain:
+
+* Re-render implications
+* Rendering behavior
+* Memory implications
+* Performance bottlenecks
+* Optimization strategies
+* When optimization is unnecessary
+
+========================
+11. COMMON AI-DEPENDENT DEVELOPER MISTAKES
+==========================================
+
+Explain:
+
+* What developers usually copy without understanding
+* Fake understanding patterns
+* What breaks in production
+* How strong engineers think differently
+
+========================
+12. ACTIVE RECALL & IMPLEMENTATION
+==================================
+
+Give:
+
+* What I should now code manually without looking
+* What I should explain aloud
+* What I should rewrite from memory
+* Small implementation exercises
+* Real mini-project tasks
+* How to verify true understanding
+
+Force active learning instead of passive reading.
+
+========================
+13. PRACTICE SECTION
+====================
+
+Give:
+
+* Beginner practice tasks
+* Intermediate tasks
+* Production-style tasks
+* Mini-project ideas
+* Interview coding exercises
+
+========================
+14. REVISION NOTES
+==================
+
+Give concise revision notes:
+
+* Important keywords
+* Important concepts
+* Interview quick revision points
+* Most important things to remember
+
+FINAL RULES:
+
+* Teach deeply, not superficially.
+* Focus on real engineering understanding.
+* Avoid shallow tutorial-style teaching.
+* Explain tradeoffs and reasoning.
+* Prioritize practical production understanding.
+* Assume the goal is becoming a strong production-ready engineer.
+
+Topic: [PASTE TOPIC NAME]
+use this prompt ffor studey the topics
+
+///
